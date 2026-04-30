@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold">Dashboard</h2>
+    <a href="/set_goal" class="btn btn-primary fw-bold">+ Tambah Goal</a>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card bg-secondary text-light p-3 shadow">
+            <h6>Total Goals</h6>
+            <h2 class="fw-bold">{{ total_goals }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-secondary text-light p-3 shadow">
+            <h6>Ongoing</h6>
+            <h2 class="fw-bold text-warning">{{ ongoing_goals }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-secondary text-light p-3 shadow">
+            <h6>Done</h6>
+            <h2 class="fw-bold text-success">{{ done_goals }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-secondary text-light p-3 shadow">
+            <h6>Total Saved</h6>
+            <h4 class="fw-bold text-info">Rp {{ total_saved }}</h4>
+        </div>
+    </div>
+</div>
+
+<div class="card bg-dark text-light p-4 shadow">
+    <h5 class="fw-bold mb-3">Goals Terbaru</h5>
+
+    {% if recent_goals %}
+        <table class="table table-dark table-hover">
+            <thead>
+                <tr>
+                    <th>Goal</th>
+                    <th>Target</th>
+                    <th>Saved</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for g in recent_goals %}
+                <tr>
+                    <td>{{ g.goal_name }}</td>
+                    <td>Rp {{ g.target_amount }}</td>
+                    <td>Rp {{ g.current_savings }}</td>
+                    <td>
+                        {% if g.status == "done" %}
+                            <span class="badge bg-success">DONE</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">ONGOING</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="alert alert-info mb-0">
+            Belum ada goal. Klik tombol <b>Tambah Goal</b>.
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}

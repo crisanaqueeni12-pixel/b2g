@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Tambah Goal{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card bg-secondary text-light shadow p-4">
+            <h3 class="fw-bold mb-3">Tambah Goal Tabungan</h3>
+
+            <form method="POST" action="/set_goal">
+                <div class="mb-3">
+                    <label class="form-label">Nama Goal</label>
+                    <input type="text" name="goal_name" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Target Amount</label>
+                    <input type="number" name="target_amount" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Deadline</label>
+                    <input type="date" name="deadline" class="form-control" required>
+                </div>
+
+                <button type="submit" class="btn btn-info w-100 fw-bold">
+                    Simpan
+                </button>
+            </form>
+
+            <a href="/goals" class="btn btn-outline-light mt-3 w-100">
+                Kembali
+            </a>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

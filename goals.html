@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Goals{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row g-3">
+        {% for goal in goals %}
+        <div class="col-md-4">
+            <div class="card bg-secondary text-light p-3 shadow h-100">
+                
+                # Menampilkan Data Goal
+                <h5 class="fw-bold">{{ goal.goal_name }}</h5>
+
+                {% if goal.progress >= 100 %}
+                    <span class="badge bg-success mb-2">DONE</span>
+                {% else %}
+                    <span class="badge bg-warning text-dark mb-2">ONGOING</span>
+                {% endif %}
+                <p>Target: Rp{{ goal.target }}</p>
+                <p>Terkumpul: Rp{{ goal.terkumpul }}</p>
+
+                # Form untuk menambah tabungan 
+                <form method="POST" action="{{ url_for('add_saving', id=goal.id) }}">
+                    <div class="mb-2">
+                        <input type="number" name="amount" class="form-control mb-2" placeholder="Jumlah" required>
+                    </div>
+                    <button type="submit" class="btn btn-success btn-sm w-100 mb-2">Tambah</button>
+                </form>
+
+                # Tombol untuk menghapus goal 
+                <form method="POST" action="/delete_goal/{{ goal.id }}">
+                    <button class="btn btn-danger btn-sm w-100 mt-2"
+                        onclick="return confirm('Yakin mau hapus goal ini?')">
+                        Delete
+                    </button>
+                </form>
+
+                <form method="POST" action="/pay_goal/{{ goal.id }}">
+                    <input type="number" name="amount" class="form-control mb-2"
+                           placeholder="Nominal topup (Midtrans)" required>
+                    <button class="btn btn-warning btn-sm w-100">
+                        Bayar (QRIS / VA / E-Wallet)
+                    </button>
+                </form>
+
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Kondisi jika data goals kosong -->
+    {% if not goals %}
+    <div class="alert alert-info mt-3">
+        Belum ada goal.
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
